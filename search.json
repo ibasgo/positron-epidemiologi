@@ -24,7 +24,7 @@
     "href": "index.html#cara-memakai-buku-ini",
     "title": "Positron untuk Epidemiologi",
     "section": "Cara memakai buku ini",
-    "text": "Cara memakai buku ini\nSetiap bab menjawab satu jenis pekerjaan, jadi Anda bisa langsung melompat ke bab yang dibutuhkan.\n\n\n\n\n\n\n\nPekerjaan Anda\nBuka bab\n\n\n\n\nBaru memasang Positron\n2  Mengenal Positron dan 3  Menyusun proyek yang bisa diulang\n\n\nData berantakan dari lapangan\n4  Mengimpor data, 5  Membersihkan data, dan 6  Tanggal, bentuk data, dan penggabungan\n\n\nMembuat tabel karakteristik responden\n9  Tabel siap publikasi\n\n\nBingung memilih uji statistik\n11  Memeriksa asumsi dan 12  Membandingkan kelompok\n\n\nMencari faktor risiko\n13  Ukuran asosiasi dan confounder dan 14  Regresi untuk penelitian kesehatan\n\n\nMengolah survei nasional berbobot\n15  Survei dengan cluster dan bobot\n\n\nMenyelidiki wabah\n18  Menyelidiki wabah\n\n\nMembuat peta penyakit\n20  Peta penyakit\n\n\nMenulis laporan yang bisa diperbarui\n21  Laporan dengan Quarto\n\n\n\nSetiap bab diakhiri latihan. Jawabannya ada di kotak yang tertutup. Coba kerjakan dulu, karena membaca jawaban terasa seperti paham padahal belum tentu bisa.",
+    "text": "Cara memakai buku ini\nSetiap bab menjawab satu jenis pekerjaan, jadi Anda bisa langsung melompat ke bab yang dibutuhkan.\n\n\n\n\n\n\n\nPekerjaan Anda\nBuka bab\n\n\n\n\nBaru memasang Positron\n2  Mengenal Positron dan 3  Menyusun proyek yang bisa diulang\n\n\nData berantakan dari lapangan\n4  Mengimpor data, 5  Membersihkan data, dan 6  Tanggal, bentuk data, dan penggabungan\n\n\nMembuat tabel karakteristik responden\n9  Tabel siap publikasi\n\n\nBingung memilih uji statistik\n11  Memeriksa asumsi dan 12  Membandingkan kelompok\n\n\nMencari faktor risiko\n13  Ukuran asosiasi dan confounder dan 14  Regresi untuk penelitian kesehatan\n\n\nMengolah survei nasional berbobot\n15  Survei dengan cluster dan bobot\n\n\nMenyelidiki wabah\n18  Menyelidiki wabah\n\n\nMembuat peta penyakit\n20  Peta penyakit\n\n\nMenulis laporan yang bisa diperbarui\n21  Laporan dengan Quarto\n\n\nBeralih dari SPSS ke R\nLampiran E — Dari SPSS ke R\n\n\n\nSetiap bab diakhiri latihan. Jawabannya ada di kotak yang tertutup. Coba kerjakan dulu, karena membaca jawaban terasa seperti paham padahal belum tentu bisa.",
     "crumbs": [
       "Selamat datang"
     ]
@@ -2200,6 +2200,83 @@
     "crumbs": [
       "Lampiran",
       "<span class='chapter-number'>D</span>  <span class='chapter-title'>Versi perangkat lunak</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html",
+    "href": "bab/e-spss.html",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "",
+    "text": "E.1 Perbedaan cara kerja\nLampiran ini untuk pembaca yang sudah terbiasa dengan SPSS. Cari menu yang biasa Anda klik, lalu pakai kode R di sebelahnya.\nNama menu dicocokkan dengan panduan IBM dan panduan kampus yang tercantum di akhir lampiran. Kode R-nya dijalankan saat buku ini dirender, tetapi hasilnya tidak dibandingkan langsung dengan keluaran SPSS. Kalau Anda punya SPSS, bandingkan sendiri dengan data yang sama.\nDi SPSS, satu data terbuka di layar dan setiap menu bekerja pada data itu. Di R, data disimpan dengan nama, dan beberapa data bisa terbuka sekaligus. Karena itu hampir semua kode di bawah menyebut nama datanya.\nSkrip R setara dengan file Syntax. Kalau Anda biasa menekan Paste di SPSS sebelum OK, kebiasaan itu sudah tepat. Tampilan mirip Data View ada di Data Explorer Positron (Bab 2).",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#membuka-file-spss",
+    "href": "bab/e-spss.html#membuka-file-spss",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.2 Membuka file SPSS",
+    "text": "E.2 Membuka file SPSS\n\nlibrary(tidyverse)\nlibrary(haven)\n\nangola &lt;- read_sav(\"data/skisto_angola.sav\") |&gt;\n  mutate(sexo = as_factor(sexo))\ncount(angola, sexo)\n\n#&gt; # A tibble: 2 × 2\n#&gt;   sexo      n\n#&gt;   &lt;fct&gt; &lt;int&gt;\n#&gt; 1 Masc    193\n#&gt; 2 Fem     146\n\n\nas_factor() mengganti kode angka dengan label nilainya, seperti kolom Values di Variable View. Kode yang ditandai sebagai user-missing di SPSS otomatis menjadi NA. Kalau Anda perlu melihat kode aslinya, tambahkan user_na = TRUE di read_sav(). Untuk mengirim data kembali ke rekan yang memakai SPSS, gunakan write_sav(data, \"nama.sav\").",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#menyiapkan-data",
+    "href": "bab/e-spss.html#menyiapkan-data",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.3 Menyiapkan data",
+    "text": "E.3 Menyiapkan data\n\nMenu Data dan Transform\n\n\n\n\n\n\n\nMenu SPSS\nKode R\nBab\n\n\n\n\nTransform &gt; Compute Variable\nmutate(imt = berat / tinggi^2)\nBab 5\n\n\nTransform &gt; Recode into Different Variables\nmutate(... = if_else()), recode_values(), cut()\nBab 5\n\n\nData &gt; Select Cases\nfilter(umur &gt;= 18)\nBab 5\n\n\nData &gt; Split File\ngroup_by() atau .by =\nBab 8\n\n\nData &gt; Merge Files &gt; Add Variables\nleft_join()\nBab 6\n\n\nData &gt; Merge Files &gt; Add Cases\nbind_rows()\n\n\n\n\nfilter() tidak menghapus apa pun dari file asli. Simpan hasilnya dengan nama baru, dan data lengkapnya tetap ada.",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#menganalisis-data",
+    "href": "bab/e-spss.html#menganalisis-data",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.4 Menganalisis data",
+    "text": "E.4 Menganalisis data\n\nMenu Analyze\n\n\n\n\n\n\n\nMenu Analyze di SPSS\nKode R\nBab\n\n\n\n\nDescriptive Statistics &gt; Frequencies\ncount(), tbl_summary()\nBab 9\n\n\nDescriptive Statistics &gt; Explore\nsummarise(), shapiro_test()\nBab 11\n\n\nDescriptive Statistics &gt; Crosstabs\ntable(), chisq.test(), fisher.test()\nBab 12\n\n\nCrosstabs, pilihan Risk\nepi.2by2()\nBab 13\n\n\nCrosstabs, pilihan McNemar\nmcnemar.test()\nBab 12\n\n\nCrosstabs, pilihan Kappa\nepi.kappa()\nBab 17\n\n\nCompare Means &gt; Independent-Samples T Test\nt.test(y ~ kelompok)\nBab 12\n\n\nCompare Means &gt; Paired-Samples T Test\nt.test(sesudah, sebelum, paired = TRUE)\nBab 12\n\n\nCompare Means &gt; One-Way ANOVA\nwelch_anova_test(), aov()\nBab 12\n\n\nNonparametric Tests &gt; Legacy Dialogs &gt; 2 Independent Samples\nwilcox_test()\nBab 12\n\n\nNonparametric Tests &gt; Independent Samples (uji Kruskal-Wallis)\nkruskal_test()\nBab 12\n\n\nCorrelate &gt; Bivariate\ncor.test(x, y)\n\n\n\nRegression &gt; Linear\nlm()\nBab 14\n\n\nRegression &gt; Binary Logistic\nglm(family = binomial)\nBab 14\n\n\nGeneralized Linear Models\nglm(family = poisson), MASS::glm.nb()\nBab 14\n\n\nSurvival &gt; Kaplan-Meier\nsurvfit2(), survdiff()\nBab 16\n\n\nSurvival &gt; Cox Regression\ncoxph()\nBab 16\n\n\nClassify &gt; ROC Curve\npROC::roc()\nBab 17\n\n\nMultiple Imputation &gt; Impute Missing Data Values\nmice()\nBab 7\n\n\nComplex Samples\nsvydesign(), lalu svyciprop() atau svyglm()\nBab 15\n\n\n\nDi versi SPSS yang lebih baru, Compare Means bernama Compare Means and Proportions. Beberapa menu, seperti Complex Samples, hanya muncul jika modulnya termasuk dalam lisensi Anda.",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#mengapa-angkanya-bisa-berbeda",
+    "href": "bab/e-spss.html#mengapa-angkanya-bisa-berbeda",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.5 Mengapa angkanya bisa berbeda",
+    "text": "E.5 Mengapa angkanya bisa berbeda\nKalau hasil R tidak sama dengan SPSS, belum tentu ada yang salah. Sering kali keduanya hanya memakai pilihan bawaan yang berbeda.\n\nE.5.1 Uji t: dua baris atau satu\nSPSS menampilkan dua hasil: varians dianggap sama dan varians tidak dianggap sama. t.test() hanya memberi yang kedua, yaitu uji Welch. Untuk mendapatkan yang pertama, tambahkan var.equal = TRUE:\n\nlibrary(broom)\nnyamuk &lt;- read_csv(\"data/mansonia_sumsel.csv\", show_col_types = FALSE) |&gt;\n  mutate(desa = if_else(village_sedang == 1, \"Sedang\", \"Muara Sugih\"))\n\nbind_rows(\n  welch = tidy(t.test(host_seeking ~ desa, data = nyamuk)),\n  varians_sama = tidy(t.test(host_seeking ~ desa, data = nyamuk,\n                             var.equal = TRUE)),\n  .id = \"uji\"\n) |&gt;\n  select(uji, statistic, parameter, conf.low, conf.high)\n\n#&gt; # A tibble: 2 × 5\n#&gt;   uji          statistic parameter conf.low conf.high\n#&gt;   &lt;chr&gt;            &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;\n#&gt; 1 welch            -12.2      48.9    -51.0     -36.6\n#&gt; 2 varians_sama     -12.2      94      -51.0     -36.7\n\n\nparameter adalah derajat bebas. Di contoh ini selang kepercayaannya hampir sama karena jumlah pengamatan di kedua desa sama banyak. Selisihnya bisa jauh lebih besar jika jumlahnya timpang. Alasan memilih Welch ada di Bab 11. Untuk uji Levene, car::leveneTest() memakai median. Kalau angkanya tidak cocok dengan SPSS, coba center = mean.\n\n\nE.5.2 Chi-square: ada koreksi atau tidak\nUntuk tabel 2×2, SPSS menampilkan Pearson Chi-Square dan Continuity Correction di baris terpisah. chisq.test() hanya memberi hasil dengan koreksi:\n\ngambia &lt;- read_csv(\"data/malaria_gambia.csv\", show_col_types = FALSE)\ntabel &lt;- table(gambia$kelambu, gambia$positif)\n\nbind_rows(\n  dengan_koreksi = tidy(chisq.test(tabel)),\n  tanpa_koreksi = tidy(chisq.test(tabel, correct = FALSE)),\n  .id = \"uji\"\n) |&gt;\n  select(uji, statistic, p.value)\n\n#&gt; # A tibble: 2 × 3\n#&gt;   uji            statistic  p.value\n#&gt;   &lt;chr&gt;              &lt;dbl&gt;    &lt;dbl&gt;\n#&gt; 1 dengan_koreksi      57.7 3.03e-14\n#&gt; 2 tanpa_koreksi       58.5 2.04e-14\n\n\n\n\nE.5.3 Kuartil\nR menyediakan sembilan cara menghitung persentil. Bawaannya tipe 7, sedangkan menurut dokumentasi quantile(), SPSS memakai tipe 6. Selisihnya terlihat pada sampel kecil:\n\nhari &lt;- c(2, 3, 5, 8, 13, 21)\nquantile(hari, c(0.25, 0.75))\n\n#&gt;   25%   75% \n#&gt;  3.50 11.75\n\nquantile(hari, c(0.25, 0.75), type = 6)\n\n#&gt;   25%   75% \n#&gt;  2.75 15.00\n\n\n\n\nE.5.4 Regresi logistik: kategori acuan\nKategori acuan di SPSS dipilih di tombol Categorical, yaitu First atau Last. Di R, acuannya adalah level pertama factor. Kalau acuannya terbalik, OR berubah menjadi kebalikannya:\n\ngambia &lt;- gambia |&gt;\n  mutate(kelambu = factor(kelambu, levels = c(0, 1),\n                          labels = c(\"Tidak\", \"Ya\")))\n\nor &lt;- function(data) {\n  glm(positif ~ kelambu, family = binomial, data = data) |&gt;\n    tidy(exponentiate = TRUE) |&gt;\n    filter(term != \"(Intercept)\") |&gt;\n    select(term, estimate)\n}\nor(gambia)\n\n#&gt; # A tibble: 1 × 2\n#&gt;   term      estimate\n#&gt;   &lt;chr&gt;        &lt;dbl&gt;\n#&gt; 1 kelambuYa    0.468\n\nor(gambia |&gt; mutate(kelambu = fct_relevel(kelambu, \"Ya\")))\n\n#&gt; # A tibble: 1 × 2\n#&gt;   term         estimate\n#&gt;   &lt;chr&gt;           &lt;dbl&gt;\n#&gt; 1 kelambuTidak     2.14\n\n\nSebelum membandingkan, lihat tabel Categorical Variables Codings di keluaran SPSS. Kolom Exp(B) di sana adalah OR.\n\n\n\n\n\n\nPentingLaporkan pilihannya, bukan hanya programnya\n\n\n\n“Dianalisis dengan SPSS” atau “dengan R” belum cukup. Tulis juga ujinya, misalnya uji t Welch atau chi-square tanpa koreksi, supaya orang lain bisa mendapatkan angka yang sama di program mana pun.",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#latihan",
+    "href": "bab/e-spss.html#latihan",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.6 Latihan",
+    "text": "E.6 Latihan\nFile skisto_angola.sav berisi umur anak di kolom idade. Hitung kuartil umur dengan cara bawaan R dan dengan cara SPSS. Apakah hasilnya berbeda?\n\n\n\n\n\n\nTipJawaban\n\n\n\n\n\n\numur &lt;- as.numeric(angola$idade)\nquantile(umur, c(0.25, 0.5, 0.75), na.rm = TRUE)\n\n#&gt; 25% 50% 75% \n#&gt;   7  10  12\n\nquantile(umur, c(0.25, 0.5, 0.75), na.rm = TRUE, type = 6)\n\n#&gt; 25% 50% 75% \n#&gt;   7  10  12\n\nsum(!is.na(umur))\n\n#&gt; [1] 339\n\n\nTidak berbeda. Umur dicatat dalam tahun bulat dan sampelnya 339 anak, sehingga kedua cara menunjuk ke angka yang sama. Perbedaan cara hitung baru terasa pada sampel kecil.",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
+    ]
+  },
+  {
+    "objectID": "bab/e-spss.html#sumber-nama-menu",
+    "href": "bab/e-spss.html#sumber-nama-menu",
+    "title": "Lampiran E — Dari SPSS ke R",
+    "section": "E.7 Sumber nama menu",
+    "text": "E.7 Sumber nama menu\n\nIBM: Statistics Base 24, Regression 31, Missing Values 22, Complex Samples 21, ROC Curves, Bivariate Correlations, Merge Files, dan Cox Regression.\nUniversitas: Grand Valley (SPSS 29), Nazarbayev, Lincoln, Sheffield, Sussex, dan Saint Joseph’s.\n\nLetak menu bisa sedikit berbeda menurut versi SPSS Anda.",
+    "crumbs": [
+      "Lampiran",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Dari SPSS ke R</span>"
     ]
   }
 ]
